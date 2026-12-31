@@ -18,19 +18,19 @@ import CityPicker from '../components/CityPicker.astro';
       Cheap calculators scream "Manglik!" on half of all charts because they skip classical cancellation rules. We check Mars from both Lagna &amp; Moon plus protective Jupiter/sign cancellations.
     </p>
 
-    <form id="dosha-form" class="mt-6 neo-card p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-end">
-      <div class="col-span-1 min-w-0">
-        <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
-        <input id="d-date" type="date" value="1997-03-22" required class="w-full px-2.5 sm:px-3 py-2.5 text-base sm:text-sm neo-input" />
+    <form id="dosha-form" class="mt-6 neo-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-end">
+      <div class="min-w-0">
+        <label for="d-date" class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
+        <input id="d-date" type="date" value="1997-03-22" required class="w-full px-3 py-2.5 text-base sm:text-sm neo-input" />
       </div>
-      <div class="col-span-1 min-w-0">
-        <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
-        <input id="d-time" type="time" value="11:10" required class="w-full px-2.5 sm:px-3 py-2.5 text-base sm:text-sm neo-input" />
+      <div class="min-w-0">
+        <label for="d-time" class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
+        <input id="d-time" type="time" value="11:10" required class="w-full px-3 py-2.5 text-base sm:text-sm neo-input" />
       </div>
-      <div class="col-span-2 sm:col-span-1 min-w-0">
+      <div class="sm:col-span-2 md:col-span-1 min-w-0">
         <CityPicker idPrefix="d-city" label="Birth City" defaultSlug="jaipur" />
       </div>
-      <button type="submit" class="col-span-2 sm:col-span-1 neo-btn w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">
+      <button type="submit" class="sm:col-span-2 md:col-span-1 neo-btn w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">
         Check Now ✦
       </button>
     </form>

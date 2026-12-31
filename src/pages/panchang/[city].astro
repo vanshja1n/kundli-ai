@@ -31,9 +31,9 @@ const nearby = CITIES.filter((c) => c.slug !== city.slug && c.tzOffset === city.
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold">{city.name} Panchang</h1>
         <p class="mt-1.5 text-sm font-mono-astro opacity-70">{city.region} • {city.lat.toFixed(4)}°N, {city.lng.toFixed(4)}°E</p>
       </div>
-      <div class="flex items-center gap-2">
-        <label for="panchang-date" class="text-xs font-bold uppercase opacity-70">Date:</label>
-        <input id="panchang-date" type="date" class="px-3 py-2 text-sm font-bold neo-input" />
+      <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
+        <label for="panchang-date" class="text-xs font-bold uppercase opacity-70 shrink-0">Date:</label>
+        <input id="panchang-date" type="date" class="flex-1 sm:flex-none min-w-0 px-3 py-2 text-base sm:text-sm font-bold neo-input" />
       </div>
     </div>
 
