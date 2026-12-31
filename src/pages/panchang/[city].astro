@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CITIES, type CityInfo } from '../../data/cities';
+
+export function getStaticPaths() {
+  return CITIES.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+
+interface Props { city: CityInfo; }
+const { city } = Astro.props;
+const nearby = CITIES.filter((c) => c.slug !== city.slug && c.tzOffset === city.tzOffset).slice(0, 8);
+---
+
+<BaseLayout
+  title={`Today's Panchang in ${city.name} — Live Rahu Kaal, Tithi & Abhijit Muhurat — Kundli AI`}
+  description={`Exact astronomical Panchang for ${city.name}, ${city.region}: Sunrise, Sunset, Tithi, Nakshatra, Yoga, Rahu Kaal & Abhijit Muhurat on Kundli AI.`}
+  canonicalPath={`/panchang/${city.slug}/`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Panchang', path: '/panchang/' },
+    { name: `${city.name} Panchang`, path: `/panchang/${city.slug}/` },
+  ]}
+>
+  <section id="panchang-app" data-lat={city.lat} data-lng={city.lng} data-tz={city.tzOffset} class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <nav class="text-xs font-bold opacity-65 mb-4">
+      <a href="/" class="hover:text-[var(--accent)]">Home</a> / <a href="/panchang/" class="hover:text-[var(--accent)]">Panchang</a> / <span class="text-[var(--accent)]">{city.name}</span>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold">{city.name} Panchang</h1>
+        <p class="mt-1.5 text-sm font-mono-astro opacity-70">{city.region} • {city.lat.toFixed(4)}°N, {city.lng.toFixed(4)}°E</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="panchang-date" class="text-xs font-bold uppercase opacity-70">Date:</label>
+        <input id="panchang-date" type="date" class="px-3 py-2 text-sm font-bold neo-input" />
+      </div>
+    </div>
+
+    <!-- Live Muhurat Banner -->
+    <div id="live-status-banner" class="mt-6 neo-card px-5 py-3.5 text-sm font-bold flex items-center justify-between gap-3">
+      <span>Checking live planetary clock...</span>
+    </div>
+
+    <div id="panchang-cards" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+    <div class="mt-12 pt-8 border-t-2 border-[var(--border-soft)]">
+      <h2 class="font-display text-xl font-extrabold">Other City Panchang Pages</h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {nearby.map((c) => (
+          <a href={`/panchang/${c.slug}/`} class="neo-btn px-3 py-1.5 rounded-xl bg-[var(--surface)] text-xs font-bold">
+            {c.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculatePanchang } from '../../lib/vedicEngine';
+
+    const root = document.getElementById('panchang-app')!;
+    const lat = parseFloat(root.getAttribute('data-lat') || '28.6139');
+    const lng = parseFloat(root.getAttribute('data-lng') || '77.2090');
+    const tz = parseInt(root.getAttribute('data-tz') || '330', 10);
+    const dateInput = document.getElementById('panchang-date') as HTMLInputElement;
+
+    const localNow = new Date(Date.now() + tz * 60_000);
+    dateInput.value = `${localNow.getUTCFullYear()}-${String(localNow.getUTCMonth() + 1).padStart(2, '0')}-${String(localNow.getUTCDate()).padStart(2, '0')}`;
+
+    function renderPanchang() {
+      const p = calculatePanchang(dateInput.value, lat, lng, tz);
+      const banner = document.getElementById('live-status-banner')!;
+      const bannerBg =
+        p.liveTone === 'good'
+          ? 'bg-emerald-500 text-white'
+          : p.liveTone === 'caution'
+          ? 'bg-[var(--accent)] text-white'
+          : 'bg-[#140D26] text-[#FFB800]';
+      banner.className = `mt-6 neo-card px-5 py-3.5 text-sm font-extrabold flex items-center justify-between gap-3 ${bannerBg}`;
+      banner.innerHTML = `<span>✦ ${p.liveStatus}</span><span class="font-mono-astro text-xs opacity-90">${p.vara} • ${p.dateLabel}</span>`;
+
+      document.getElementById('panchang-cards')!.innerHTML = [
+        { k: 'Udaya Tithi', v: p.tithiName, s: `${p.paksha} (#${p.tithiNumber})`, cls: '' },
+        { k: 'Nakshatra & Yoga', v: p.nakshatra, s: `Yoga: ${p.yoga}`, cls: '' },
+        { k: 'Sunrise / Sunset', v: p.sunrise, s: `Sunset: ${p.sunset}`, cls: '' },
+        { k: 'Moon & Sun Rashi', v: p.moonSign.split(' ')[0], s: `Sun: ${p.sunSign.split(' ')[0]}`, cls: '' },
+        { k: 'Abhijit Muhurat', v: p.abhijitMuhurat, s: 'Auspicious midday peak', cls: 'bg-emerald-500/10' },
+        { k: 'Rahu Kaal', v: p.rahuKaal, s: 'Avoid major new launches', cls: 'bg-rose-500/10' },
+        { k: 'Yamaganda', v: p.yamaganda, s: 'Pause risky commitments', cls: 'bg-amber-500/10' },
+        { k: 'Weekday (Vara)', v: p.vara, s: p.dateLabel, cls: 'bg-[var(--surface-tint)]' },
+      ]
+        .map(
+          (i) => `
+          <div class="neo-card p-5 ${i.cls}">
+            <p class="text-[11px] font-bold uppercase tracking-wider opacity-65">${i.k}</p>
+            <p class="mt-1.5 font-display text-lg font-extrabold">${i.v}</p>
+            <p class="mt-1 text-xs opacity-75">${i.s}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    dateInput.addEventListener('change', renderPanchang);
+    renderPanchang();
+  </script>
+</BaseLayout>

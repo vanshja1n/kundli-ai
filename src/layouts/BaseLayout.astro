@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import { CITIES } from '../data/cities';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  schemaJson?: Record<string, unknown> | Array<Record<string, unknown>>;
+  breadcrumbs?: BreadcrumbItem[];
+  keywords?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  schemaJson,
+  breadcrumbs,
+  keywords = 'Kundli AI, free Janam Kundli, Navamsa D9 chart, Vedic astrology, Vimshottari Dasha, Gun Milan, Manglik Dosha, Hindu Panchang, Nakshatra',
+} = Astro.props;
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://kundliai.pages.dev';
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+
+const baseSchemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Kundli AI',
+    alternateName: 'Kundli AI Vedic Astrology',
+    url: siteOrigin,
+    description:
+      'Instant browser-calculated Vedic Janam Kundli, Navamsa (D-9), Vimshottari Dasha, Gun Milan & interactive Kundli AI readings.',
+    inLanguage: 'en-IN',
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  baseSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: `${siteOrigin}${b.path}`,
+    })),
+  });
+}
+
+const extraSchemas = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];
+const schemas = [...baseSchemas, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#FF5A1F" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:site_name" content="Kundli AI" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteOrigin}/favicon.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteOrigin}/favicon.svg`} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('jp-theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 border-b-2 border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+          <img src="/favicon.svg" alt="Kundli AI Logo" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl border-2 border-[var(--border)] group-hover:rotate-6 transition" width="36" height="36" />
+          <div class="min-w-0">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight block leading-none truncate">Kundli AI</span>
+            <span class="hidden sm:block text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">Instant • Zero-Login Jyotish</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-5 text-sm font-bold" aria-label="Main navigation">
+          <a href="/" class="hover:text-[var(--accent)] transition">Kundli</a>
+          <a href="/gun-milan/" class="hover:text-[var(--accent)] transition">Gun Milan</a>
+          <a href="/manglik-dosha/" class="hover:text-[var(--accent)] transition">Manglik</a>
+          <a href="/panchang/" class="hover:text-[var(--accent)] transition">Panchang</a>
+          <a href="/nakshatra/" class="hover:text-[var(--accent)] transition">27 Nakshatras</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Cosmic Dark Mode"
+            class="neo-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--surface-tint)] text-xs font-bold flex items-center gap-1.5"
+          >
+            <span id="theme-icon">☾</span>
+            <span id="theme-label" class="hidden sm:inline">Cosmic Mode</span>
+          </button>
+          <a
+            href="/#kundli-calculator"
+            class="neo-btn px-3 sm:px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-bold whitespace-nowrap"
+          >
+            Free Kundli
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Strip -->
+      <nav class="md:hidden border-t border-[var(--border-soft)] px-4 py-2 flex items-center gap-4 text-xs font-bold overflow-x-auto" aria-label="Mobile navigation">
+        <a href="/" class="whitespace-nowrap hover:text-[var(--accent)]">Kundli</a>
+        <a href="/gun-milan/" class="whitespace-nowrap hover:text-[var(--accent)]">Gun Milan</a>
+        <a href="/manglik-dosha/" class="whitespace-nowrap hover:text-[var(--accent)]">Manglik</a>
+        <a href="/panchang/" class="whitespace-nowrap hover:text-[var(--accent)]">Panchang</a>
+        <a href="/nakshatra/" class="whitespace-nowrap hover:text-[var(--accent)]">Nakshatras</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t-2 border-[var(--border)] bg-[var(--bg-alt)] mt-20 no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div>
+          <p class="font-display font-extrabold text-xl">Kundli AI ✦</p>
+          <p class="mt-2 opacity-75 leading-relaxed">
+            Plain-English Vedic astrology computed 100% inside your browser using Lahiri Ayanamsa. D-1 Lagna, D-9 Navamsa, interactive Kundli AI Q&amp;A, zero ads, and zero OTP walls.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-xs text-[var(--accent)] mb-3">Free Vedic Tools</p>
+          <ul class="space-y-1.5 font-medium opacity-85">
+            <li><a href="/" class="hover:text-[var(--accent)]">Instant Janam Kundli &amp; Navamsa (D-9)</a></li>
+            <li><a href="/gun-milan/" class="hover:text-[var(--accent)]">36-Point Ashtakoota Gun Milan</a></li>
+            <li><a href="/manglik-dosha/" class="hover:text-[var(--accent)]">Manglik Cancellation &amp; Sade Sati</a></li>
+            <li><a href="/panchang/" class="hover:text-[var(--accent)]">{CITIES.length} City Panchang Pages</a></li>
+            <li><a href="/nakshatra/" class="hover:text-[var(--accent)]">27 Nakshatra &amp; Baby Name Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-xs text-[var(--accent)] mb-3">Popular City Panchang</p>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            {['new-delhi', 'mumbai', 'lucknow', 'varanasi', 'jaipur', 'bengaluru', 'pune', 'kolkata'].map((slug) => (
+              <a href={`/panchang/${slug}/`} class="px-2.5 py-1 rounded-lg border border-[var(--border-soft)] bg-[var(--surface)] hover:border-[var(--accent)]">
+                {slug.replace('-', ' ').replace(/ \w/g, (m) => m.toUpperCase())}
+              </a>
+            ))}
+          </div>
+          <p class="mt-4 text-xs opacity-60">For cultural, educational, and self-reflection purposes.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+
+      function syncThemeBtn() {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (icon) icon.textContent = isDark ? '☀' : '☾';
+        if (label) label.textContent = isDark ? 'Solar Mode' : 'Cosmic Mode';
+      }
+
+      syncThemeBtn();
+      btn?.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('jp-theme', isDark ? 'dark' : 'light');
+        syncThemeBtn();
+      });
+    </script>
+  </body>
+</html>

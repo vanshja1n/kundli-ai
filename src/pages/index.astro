@@ -1,0 +1,902 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CityPicker from '../components/CityPicker.astro';
+import { CITIES } from '../data/cities';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Kundli AI — Free Vedic Janam Kundli, Navamsa (D-9) & Interactive Jyotish',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description:
+      'Instant, plain-English Vedic Janam Kundli & Navamsa (D-9) calculated in your browser with Lahiri Ayanamsa, North & South Indian SVG charts, 120-year Vimshottari Dasha, Manglik cancellation check, shareable Cosmic Card, and conversational English/Hinglish Kundli AI.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is my birth data sent to any server on Kundli AI?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Never. All astronomical longitudes, Lahiri Ayanamsa, D-1 Lagna, D-9 Navamsa, Nakshatra, and Vimshottari Dasha timelines compute locally inside your browser.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which Ayanamsa and astronomical engine does Kundli AI use?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Kundli AI uses Standard Lahiri (Chitrapaksha) Ayanamsa with VSOP87-grade planetary math and Mean Lunar Nodes (Rahu/Ketu).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is a Navamsa (D-9) chart and why does it matter?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'While D-1 (Lagna) shows your outer life setup, the Navamsa (D-9) divides each sign into 9 parts to reveal marriage harmony, inner strength, and how planets mature over time. Planets in the same sign in both D-1 and D-9 are Vargottama and carry extra reliability.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Kundli AI check Manglik Dosha cancellations?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Kundli AI checks Mars from both Lagna and Moon and automatically applies classical Bhanga (cancellation) rules such as own-sign Mars, exalted Mars, and protective Jupiter aspects.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does Ask Kundli AI work without login or API fees?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Ask Kundli AI inspects your live calculated D-1 houses, D-9 Navamsa placements, planet dignities, and target-year Mahadasha/Antardasha windows directly in your browser in English or Hinglish.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Kundli AI — Free Vedic Kundli & AI Astrologer"
+  description="Instant free Janam Kundli & Navamsa (D-9) explained in plain English — zero login, zero ads. Interactive North & South Indian charts, Vimshottari Dasha, Manglik cancellation check, Cosmic Card PNG & conversational Kundli AI."
+  canonicalPath="/"
+  schemaJson={schema}
+>
+  <!-- Playful Bold Hero -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-6 no-print">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8">
+        <div class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border-2 border-[var(--border)] bg-[var(--marigold)] text-[#140D26]">
+          <span>✦ Kundli AI</span>
+          <span>•</span>
+          <span>D-1 + D-9 Navamsa</span>
+          <span>•</span>
+          <span>100% Free &amp; Private</span>
+        </div>
+        <h1 class="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
+          Your Vedic Kundli, <span class="text-[var(--accent)] italic">actually</span> explained.
+        </h1>
+        <p class="mt-4 text-sm sm:text-lg opacity-80 max-w-2xl leading-relaxed">
+          Precision Lahiri math computed on your device in milliseconds — then translated into clear, everyday English or Hinglish. Explore your D-1 Lagna &amp; D-9 Navamsa charts, read your Plain-English Life Guide, and chat interactively with Kundli AI.
+        </p>
+      </div>
+
+      <!-- Playful Floating Quick-Tools Cluster -->
+      <div class="lg:col-span-4 grid grid-cols-2 gap-3 no-print">
+        <a href="/gun-milan/" class="neo-card neo-card-interactive p-4 block bg-[var(--surface-tint)]">
+          <span class="text-xl">♡</span>
+          <p class="font-display font-bold text-base mt-1">Gun Milan</p>
+          <p class="text-xs opacity-70">36-Point Match</p>
+        </a>
+        <a href="/manglik-dosha/" class="neo-card neo-card-interactive p-4 block">
+          <span class="text-xl">♂</span>
+          <p class="font-display font-bold text-base mt-1">Manglik</p>
+          <p class="text-xs opacity-70">+ Cancellation</p>
+        </a>
+        <a href="/panchang/" class="neo-card neo-card-interactive p-4 block">
+          <span class="text-xl">☀</span>
+          <p class="font-display font-bold text-base mt-1">Panchang</p>
+          <p class="text-xs opacity-70">{CITIES.length} Live Cities</p>
+        </a>
+        <a href="/nakshatra/" class="neo-card neo-card-interactive p-4 block bg-[var(--surface-tint)]">
+          <span class="text-xl">★</span>
+          <p class="font-display font-bold text-base mt-1">27 Stars</p>
+          <p class="text-xs opacity-70">Baby Names</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator Form Card -->
+  <section id="kundli-calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+    <div class="neo-card p-5 sm:p-7 no-print">
+      <form id="kundli-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-3">
+          <label for="user-name" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Your Name</label>
+          <input id="user-name" type="text" placeholder="e.g. Aarav" class="w-full px-3.5 py-2.5 text-sm font-medium neo-input" />
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="birth-date" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Birth Date</label>
+          <input id="birth-date" type="date" value="1998-08-15" required class="w-full px-3 py-2.5 text-sm font-medium neo-input" />
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="birth-time" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Birth Time</label>
+          <input id="birth-time" type="time" value="09:30" required class="w-full px-3 py-2.5 text-sm font-medium neo-input" />
+        </div>
+
+        <div class="md:col-span-3">
+          <CityPicker idPrefix="birth-city" label="Birth City (Searchable)" defaultSlug="lucknow" allowCustom={true} />
+        </div>
+
+        <div class="md:col-span-2">
+          <button type="submit" class="neo-btn w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
+            Reveal Chart ✦
+          </button>
+        </div>
+
+        <!-- Custom Coordinates Drawer -->
+        <div id="custom-coords" class="hidden md:col-span-12 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--border-soft)]">
+          <div>
+            <label for="custom-lat" class="block text-xs font-bold opacity-75 mb-1">Latitude (°N positive)</label>
+            <input id="custom-lat" type="number" step="0.0001" value="26.8467" class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+          <div>
+            <label for="custom-lng" class="block text-xs font-bold opacity-75 mb-1">Longitude (°E positive)</label>
+            <input id="custom-lng" type="number" step="0.0001" value="80.9462" class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+          <div>
+            <label for="custom-tz" class="block text-xs font-bold opacity-75 mb-1">Timezone Offset (mins, IST=330)</label>
+            <input id="custom-tz" type="number" step="15" value="330" class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Showcase -->
+    <div id="kundli-results" class="mt-8 space-y-8 reveal-pop">
+      <!-- Bold Cosmic Archetype Banner -->
+      <div class="neo-card-cosmic p-5 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+          <div class="min-w-0">
+            <span id="archetype-badge" class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#FFB800] text-[#140D26]">
+              ✦ Cosmic Archetype
+            </span>
+            <h2 id="summary-title" class="mt-3 font-display text-2xl sm:text-4xl font-extrabold text-[#FFF9F0] break-words">
+              Your Vedic Janam Kundli
+            </h2>
+            <p id="summary-meta" class="mt-1.5 text-xs sm:text-sm font-mono-astro text-amber-200 break-words">
+              Computing locally in your browser...
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 no-print">
+            <div class="inline-flex rounded-xl bg-white/10 p-1 text-xs font-bold border border-white/25">
+              <button id="lang-en" type="button" class="px-3 py-1.5 rounded-lg bg-[#FF5A1F] text-white cursor-pointer">English</button>
+              <button id="lang-hi" type="button" class="px-3 py-1.5 rounded-lg text-white/80 hover:text-white cursor-pointer">Hinglish</button>
+            </div>
+            <button id="share-card-btn" type="button" class="neo-btn px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFB800] text-[#140D26] text-xs font-extrabold">
+              ↓ Cosmic Card PNG
+            </button>
+            <button id="print-btn" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl border-2 border-white/35 text-white text-xs font-bold hover:bg-white/10 transition cursor-pointer">
+              Print / PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Bold Stat Tiles -->
+      <div id="core-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Plain-English Chart Guide (Built for everyday people) -->
+      <div id="plain-english-guide" class="neo-card p-5 sm:p-7 bg-[var(--surface-tint)]">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent)]">✦ Zero-Jargon Summary</span>
+            <h2 id="plain-guide-heading" class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5">Your Chart Explained in Plain English</h2>
+            <p id="plain-guide-intro" class="text-xs sm:text-sm opacity-80 mt-1 max-w-3xl"></p>
+          </div>
+        </div>
+        <div id="plain-guide-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="plain-guide-glossary" class="mt-5 pt-4 border-t border-[var(--border-soft)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Print/PDF-Only Dual Charts (D-1 Lagna + D-9 Navamsa side-by-side) -->
+      <div id="print-both-charts" class="print-only">
+        <div class="grid grid-cols-2 gap-5">
+          <div class="neo-card p-4">
+            <h2 class="font-display text-lg font-extrabold">Lagna Chakra (D-1)</h2>
+            <p class="text-[11px] opacity-75 mb-2">Your main birth chart — life path, personality, career, and outer circumstances.</p>
+            <div id="print-chart-d1"></div>
+          </div>
+          <div class="neo-card p-4">
+            <h2 class="font-display text-lg font-extrabold">Navamsa Chakra (D-9)</h2>
+            <p id="print-d9-explain" class="text-[11px] opacity-75 mb-2">Your inner strength, dharma, and marriage maturity chart (✦ = Vargottama).</p>
+            <div id="print-chart-d9"></div>
+          </div>
+        </div>
+        <p class="mt-2 text-center text-[10px] font-mono-astro opacity-70">* Retrograde • ✦ Vargottama (same sign in D-1 &amp; D-9) • Whole-Sign Houses • Lahiri Ayanamsa</p>
+      </div>
+
+      <!-- Chart + Interactive Pandit Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start no-print">
+        <!-- SVG Chart Panel -->
+        <div class="lg:col-span-6 neo-card p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 id="chart-heading" class="font-display text-xl sm:text-2xl font-extrabold">Lagna Chakra (D-1)</h2>
+              <p id="chart-subheading" class="text-xs font-semibold text-[var(--accent)]">✦ Tap any house to inspect its ruler &amp; planets</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <!-- D-1 / D-9 Chart Tab Switcher -->
+              <div class="inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
+                <button id="chart-tab-d1" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--marigold)] text-[#140D26] cursor-pointer">D-1 Lagna</button>
+                <button id="chart-tab-d9" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer">D-9 Navamsa</button>
+              </div>
+              <!-- North / South Style Switcher -->
+              <div class="inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
+                <button id="style-north" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white cursor-pointer">North</button>
+                <button id="style-south" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer">South</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="chart-container" class="py-1"></div>
+
+          <div id="chart-footer-bar" class="mt-3 pt-3 border-t border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-astro opacity-75">
+            <span>* Retrograde • ✦ Vargottama (D-1 = D-9)</span>
+            <span id="d9-summary-pill" class="font-bold text-[var(--accent)]">D-9 Lagna: —</span>
+          </div>
+        </div>
+
+        <!-- Right Column: House Inspector + Conversational Kundli AI Chat -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- House Inspector -->
+          <div class="neo-card p-5 bg-[var(--surface-tint)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="inspector-badge" class="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent)]">Clicked House Decoder (D-1)</span>
+              <span id="inspector-lord" class="text-xs font-mono-astro font-bold px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)]">Lord</span>
+            </div>
+            <h3 id="inspector-title" class="mt-1.5 font-display text-xl font-extrabold">House 1 • Lagna</h3>
+            <p id="inspector-body" class="mt-2 text-sm leading-relaxed opacity-90"></p>
+          </div>
+
+          <!-- Conversational Kundli AI / Pandit Q&A Box -->
+          <div class="neo-card p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold">Ask Kundli AI ✦</h2>
+                <p class="text-[11px] opacity-65">Chart-aware Vedic Q&amp;A • D-1, D-9 &amp; Year Dashas</p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Instant • ₹0</span>
+                <button id="clear-chat-btn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-[var(--border-soft)] hover:border-[var(--border)] transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Topic Starter Chips -->
+            <div id="pandit-chips" class="flex flex-wrap gap-1.5 sm:gap-2 mb-3 no-print">
+              <button data-question="Give me my personality & chart overview" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Vibe &amp; Soul</button>
+              <button data-question="Should I do a job or business?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Job vs Biz</button>
+              <button data-question="How is my marriage & partner in D-9 Navamsa?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Love &amp; D-9</button>
+              <button data-question="Should I move abroad in 2027?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Abroad 2027?</button>
+              <button data-question="Explain my D-9 Navamsa & Vargottama planets" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Navamsa D-9</button>
+              <button data-question="Give me practical zero-fear Vedic remedies" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Zero-Fear Upay</button>
+            </div>
+
+            <!-- Live Conversation Log -->
+            <div
+              id="pandit-chat-log"
+              class="max-h-[420px] overflow-y-auto space-y-3 pr-1 mb-3 scroll-smooth"
+              aria-live="polite"
+            ></div>
+
+            <!-- Dynamic Follow-Up Chips -->
+            <div id="pandit-followups" class="flex flex-wrap gap-1.5 mb-3 no-print"></div>
+
+            <!-- Free-Form Question Input -->
+            <form id="pandit-ask-form" class="flex gap-2 no-print">
+              <input
+                id="pandit-question"
+                type="text"
+                placeholder="Ask anything: 'Move to Canada in 2027?', 'My Saturn', 'House 10'..."
+                class="flex-1 min-w-0 px-3.5 py-2.5 text-xs sm:text-sm neo-input"
+              />
+              <button type="submit" class="neo-btn px-4 py-2.5 rounded-xl bg-[var(--marigold)] text-[#140D26] text-xs sm:text-sm font-extrabold shrink-0">
+                Ask ✦
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Planetary Table -->
+      <div class="neo-card p-5 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+          <h2 class="font-display text-2xl font-extrabold">Graha Sthiti (Every Planet Explained)</h2>
+          <span class="text-xs font-mono-astro opacity-65">Lahiri Chitrapaksha Ayanamsa</span>
+        </div>
+        <p class="text-xs opacity-70 mb-4">
+          Each row shows where a planet sits in your birth chart (D-1) and inner marriage/strength chart (D-9). <strong>Exalted / Own Sign</strong> = extra supportive; <strong>(R)</strong> = Retrograde (deep, inward focus); <strong>Vargottama ✦</strong> = extra reliable.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-[var(--border)] text-xs uppercase tracking-wider opacity-70">
+                <th class="py-2.5 pr-4">Planet</th>
+                <th class="py-2.5 px-3">D-1 Rashi</th>
+                <th class="py-2.5 px-3">Degree</th>
+                <th class="py-2.5 px-3">House</th>
+                <th class="py-2.5 px-3">Navamsa (D-9)</th>
+                <th class="py-2.5 px-3">Nakshatra</th>
+                <th class="py-2.5 pl-3">Dignity</th>
+              </tr>
+            </thead>
+            <tbody id="planet-table-body" class="divide-y divide-[var(--border-soft)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dosha Trio + Yogas -->
+      <div id="dosha-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <div class="neo-card p-5 sm:p-6">
+        <h2 class="font-display text-2xl font-extrabold mb-1">Classical Yogas Unlocked ✦</h2>
+        <p class="text-xs opacity-70 mb-3">Special planetary combinations in your chart that give natural talents or lucky breakthroughs.</p>
+        <div id="yoga-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Vimshottari Dasha Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 neo-card p-5 sm:p-6">
+          <h2 class="font-display text-2xl font-extrabold">Vimshottari Mahadasha</h2>
+          <p class="text-xs opacity-65 mb-4">Your 120-year life chapters — whichever planet is active now colors your biggest life themes.</p>
+          <div id="mahadasha-list" class="space-y-2"></div>
+        </div>
+        <div class="lg:col-span-5 neo-card p-5 sm:p-6">
+          <h2 class="font-display text-2xl font-extrabold">Active Antardasha</h2>
+          <p id="antardasha-sub" class="text-xs opacity-65 mb-4">Shorter sub-chapters inside your current Mahadasha</p>
+          <div id="antardasha-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO-Rich Plain-English Vedic Guide & FAQ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-4 no-print">
+    <div class="neo-card p-6 sm:p-8">
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent)]">✦ How Kundli AI Works</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Vedic Astrology Without the Confusion</h2>
+      <p class="mt-2 text-sm opacity-80 max-w-3xl leading-relaxed">
+        Most Kundli sites dump cryptic tables or lock basic insights behind ₹500 paywalls. <strong>Kundli AI</strong> computes real sidereal planetary longitudes right inside your browser, builds both your <strong>D-1 Lagna</strong> and <strong>D-9 Navamsa</strong> charts, and translates every placement into practical, everyday guidance.
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg)] p-4">
+          <h3 class="font-display font-bold text-base">Is my birth data sent to any server?</h3>
+          <p class="mt-1 text-xs sm:text-sm opacity-80 leading-relaxed">
+            Never. All astronomical longitudes, Lahiri Ayanamsa, D-1 Lagna, D-9 Navamsa, Nakshatra, and Vimshottari Dasha timelines compute locally inside your browser.
+          </p>
+        </div>
+        <div class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg)] p-4">
+          <h3 class="font-display font-bold text-base">What is Navamsa (D-9) &amp; Vargottama?</h3>
+          <p class="mt-1 text-xs sm:text-sm opacity-80 leading-relaxed">
+            D-9 splits each zodiac sign into 9 parts (`3° 20'` each) to reveal marriage compatibility, dharma, and long-term planetary strength. A planet in the same sign in both D-1 and D-9 is <em>Vargottama</em> — extra steady and reliable.
+          </p>
+        </div>
+        <div class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg)] p-4">
+          <h3 class="font-display font-bold text-base">Why check Manglik cancellations?</h3>
+          <p class="mt-1 text-xs sm:text-sm opacity-80 leading-relaxed">
+            Many charts have Mars in houses 1, 2, 4, 7, 8, or 12, but classical Jyotish texts cancel harsh effects when Mars is in its own/exalted sign or aspected by Jupiter. We show both the raw placement and real cancellations.
+          </p>
+        </div>
+        <div class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--bg)] p-4">
+          <h3 class="font-display font-bold text-base">Which Ayanamsa is used?</h3>
+          <p class="mt-1 text-xs sm:text-sm opacity-80 leading-relaxed">
+            Standard Lahiri (Chitrapaksha) Ayanamsa paired with VSOP87-grade planetary ephemeris math and Mean Lunar Nodes (Rahu/Ketu).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { CITIES } from '../data/cities';
+    import { calculateKundli, NAKSHATRAS, type KundliResult } from '../lib/vedicEngine';
+    import { renderNorthIndianSvg, renderSouthIndianSvg, type ChartType } from '../lib/chartSvg';
+    import {
+      askInteractivePandit,
+      generatePlainEnglishGuide,
+      getArchetype,
+      getHouseInsight,
+      type LangMode,
+      type PanditContext,
+      type PanditResponse,
+    } from '../lib/panditRules';
+    import { downloadCosmicCardPng } from '../lib/shareCard';
+
+    interface ChatEntry {
+      role: 'user' | 'pandit';
+      text?: string;
+      response?: PanditResponse;
+    }
+
+    let currentKundli: KundliResult | null = null;
+    let chartStyle: 'north' | 'south' = 'north';
+    let chartType: ChartType = 'd1';
+    let langMode: LangMode = 'en';
+    let activeHouse = 1;
+    let panditContext: PanditContext | undefined = undefined;
+    let chatHistory: ChatEntry[] = [];
+
+    const form = document.getElementById('kundli-form') as HTMLFormElement;
+    const slugInput = document.getElementById('birth-city-slug') as HTMLInputElement;
+    const customBox = document.getElementById('custom-coords') as HTMLDivElement;
+
+    slugInput.addEventListener('change', () => {
+      customBox.classList.toggle('hidden', slugInput.value !== 'custom');
+    });
+
+    function fmtDate(d: Date): string {
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function syncChartTabs() {
+      const d1Btn = document.getElementById('chart-tab-d1')!;
+      const d9Btn = document.getElementById('chart-tab-d9')!;
+      d1Btn.className =
+        chartType === 'd1'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--marigold)] text-[#140D26] cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer';
+      d9Btn.className =
+        chartType === 'd9'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--marigold)] text-[#140D26] cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer';
+
+      const nBtn = document.getElementById('style-north')!;
+      const sBtn = document.getElementById('style-south')!;
+      nBtn.className =
+        chartStyle === 'north'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer';
+      sBtn.className =
+        chartStyle === 'south'
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 hover:opacity-100 cursor-pointer';
+
+      document.getElementById('chart-heading')!.textContent =
+        chartType === 'd9' ? 'Navamsa Chakra (D-9)' : 'Lagna Chakra (D-1)';
+      document.getElementById('chart-subheading')!.textContent =
+        chartType === 'd9'
+          ? '✦ Soul, marriage & planetary strength • Tap any D-9 house'
+          : '✦ Tap any house to inspect its ruler & planets';
+      document.getElementById('inspector-badge')!.textContent =
+        chartType === 'd9' ? 'Clicked House Decoder (D-9)' : 'Clicked House Decoder (D-1)';
+    }
+
+    function renderChartAndInspector() {
+      if (!currentKundli) return;
+      syncChartTabs();
+      const container = document.getElementById('chart-container')!;
+      container.innerHTML =
+        chartStyle === 'north'
+          ? renderNorthIndianSvg(currentKundli, activeHouse, chartType)
+          : renderSouthIndianSvg(currentKundli, activeHouse, chartType);
+
+      container.querySelectorAll('.kundli-house').forEach((el) => {
+        el.addEventListener('click', () => {
+          const h = Number(el.getAttribute('data-house'));
+          if (h >= 1 && h <= 12) {
+            activeHouse = h;
+            renderChartAndInspector();
+          }
+        });
+      });
+
+      const insight = getHouseInsight(currentKundli, activeHouse, langMode, chartType);
+      document.getElementById('inspector-title')!.textContent = insight.title;
+      document.getElementById('inspector-lord')!.textContent = `Lord: ${insight.lord}`;
+      document.getElementById('inspector-body')!.textContent = insight.reading;
+
+      const printD1 = document.getElementById('print-chart-d1');
+      const printD9 = document.getElementById('print-chart-d9');
+      const printD9Explain = document.getElementById('print-d9-explain');
+      if (printD1 && printD9) {
+        printD1.innerHTML =
+          chartStyle === 'north'
+            ? renderNorthIndianSvg(currentKundli, null, 'd1')
+            : renderSouthIndianSvg(currentKundli, null, 'd1');
+        printD9.innerHTML =
+          chartStyle === 'north'
+            ? renderNorthIndianSvg(currentKundli, null, 'd9')
+            : renderSouthIndianSvg(currentKundli, null, 'd9');
+      }
+      if (printD9Explain) {
+        const vargNote =
+          currentKundli.vargottamaPlanets.length > 0
+            ? `Vargottama ✦: ${currentKundli.vargottamaPlanets.join(', ')}`
+            : `Pada ${currentKundli.navamsaAscendantPada} Navamsa`;
+        printD9Explain.textContent = `D-9 Lagna: ${currentKundli.navamsaAscendantRashi.name} (${currentKundli.navamsaAscendantRashi.vedicName}) • ${vargNote} • Reveals marriage harmony & planetary strength.`;
+      }
+    }
+
+    function renderPlainGuide() {
+      if (!currentKundli) return;
+      const guide = generatePlainEnglishGuide(currentKundli, langMode);
+      document.getElementById('plain-guide-heading')!.textContent = guide.headline;
+      document.getElementById('plain-guide-intro')!.textContent = guide.intro;
+
+      document.getElementById('plain-guide-cards')!.innerHTML = guide.cards
+        .map(
+          (card) => `
+          <article class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface)] p-4 flex flex-col justify-between gap-2.5">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">${escapeHtml(card.tag)}</span>
+              <h3 class="mt-0.5 font-display font-bold text-base sm:text-lg leading-snug">${escapeHtml(card.title)}</h3>
+              <p class="mt-1.5 text-xs sm:text-sm opacity-85 leading-relaxed">${escapeHtml(card.plainSummary)}</p>
+            </div>
+            <p class="text-xs font-bold px-3 py-2 rounded-xl bg-[var(--surface-tint)] border border-[var(--border-soft)]">
+              ✦ ${escapeHtml(card.keyTakeaway)}
+            </p>
+          </article>
+        `
+        )
+        .join('');
+
+      document.getElementById('plain-guide-glossary')!.innerHTML = guide.glossaryChips
+        .map(
+          (g) => `
+          <div class="rounded-xl bg-[var(--surface)] border border-[var(--border-soft)] px-3 py-2.5">
+            <span class="text-xs font-extrabold text-[var(--accent)] block">${escapeHtml(g.term)}</span>
+            <span class="text-[11px] opacity-80 leading-snug block mt-0.5">${escapeHtml(g.meaning)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderChat() {
+      const log = document.getElementById('pandit-chat-log')!;
+      const followupsEl = document.getElementById('pandit-followups')!;
+
+      log.innerHTML = chatHistory
+        .map((entry) => {
+          if (entry.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--accent)] text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm">
+                  ${escapeHtml(entry.text || '')}
+                </div>
+              </div>
+            `;
+          }
+          const res = entry.response!;
+          return `
+            <div class="rounded-2xl rounded-bl-sm border-2 border-[var(--border-soft)] bg-[var(--bg)] p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${res.badges
+                  .map(
+                    (b) =>
+                      `<span class="text-[10px] font-mono-astro font-bold px-2 py-0.5 rounded-full bg-[var(--surface-tint)] border border-[var(--border-soft)] text-[var(--ink)]">${escapeHtml(b)}</span>`
+                  )
+                  .join('')}
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg leading-snug">${escapeHtml(res.heading)}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed opacity-90">${escapeHtml(res.answer)}</p>
+              <ul class="space-y-1.5 pt-0.5">
+                ${res.bullets
+                  .map(
+                    (b) =>
+                      `<li class="text-xs sm:text-[13px] flex gap-2 leading-snug"><span class="text-[var(--accent)] font-extrabold shrink-0">✦</span><span>${escapeHtml(b)}</span></li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `;
+        })
+        .join('');
+
+      log.scrollTop = log.scrollHeight;
+
+      const lastPandit = [...chatHistory].reverse().find((c) => c.role === 'pandit')?.response;
+      if (lastPandit && lastPandit.followUps.length > 0) {
+        followupsEl.innerHTML = lastPandit.followUps
+          .map(
+            (q) =>
+              `<button type="button" data-followup="${escapeHtml(q)}" class="pandit-followup text-[11px] font-bold px-2.5 py-1 rounded-full border border-[var(--border-soft)] bg-[var(--surface-tint)] hover:border-[var(--accent)] transition cursor-pointer">↳ ${escapeHtml(q)}</button>`
+          )
+          .join('');
+        followupsEl.querySelectorAll('.pandit-followup').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const q = btn.getAttribute('data-followup');
+            if (q) submitPanditQuestion(q);
+          });
+        });
+      } else {
+        followupsEl.innerHTML = '';
+      }
+    }
+
+    function submitPanditQuestion(rawQuestion: string, showUserBubble = true) {
+      if (!currentKundli) return;
+      const q = rawQuestion.trim();
+      if (!q) return;
+
+      if (showUserBubble) {
+        chatHistory.push({ role: 'user', text: q });
+      }
+      const res = askInteractivePandit(currentKundli, q, langMode, panditContext);
+      panditContext = res.nextContext;
+      chatHistory.push({ role: 'pandit', response: res });
+      renderChat();
+
+      let chartDirty = false;
+      if (res.focusChart && res.focusChart !== chartType) {
+        chartType = res.focusChart;
+        chartDirty = true;
+      }
+      if (res.focusHouse && res.focusHouse !== activeHouse) {
+        activeHouse = res.focusHouse;
+        chartDirty = true;
+      }
+      if (chartDirty) {
+        renderChartAndInspector();
+      }
+    }
+
+    function resetChatWithOpening() {
+      if (!currentKundli) return;
+      panditContext = undefined;
+      chatHistory = [];
+      const openingPrompt =
+        langMode === 'en' ? 'Give me my personality & chart overview' : 'Mera kundli overview batao';
+      submitPanditQuestion(openingPrompt, false);
+    }
+
+    function renderAll() {
+      const nameInput = (document.getElementById('user-name') as HTMLInputElement).value.trim();
+      const dateStr = (document.getElementById('birth-date') as HTMLInputElement).value;
+      const timeStr = (document.getElementById('birth-time') as HTMLInputElement).value;
+
+      let lat = 26.8467, lng = 80.9462, tz = 330, placeLabel = 'Lucknow, Uttar Pradesh';
+      if (slugInput.value === 'custom') {
+        lat = parseFloat((document.getElementById('custom-lat') as HTMLInputElement).value) || 28.6139;
+        lng = parseFloat((document.getElementById('custom-lng') as HTMLInputElement).value) || 77.209;
+        tz = parseInt((document.getElementById('custom-tz') as HTMLInputElement).value, 10) || 330;
+        placeLabel = `${lat.toFixed(2)}°N, ${lng.toFixed(2)}°E`;
+      } else {
+        const c = CITIES.find((x) => x.slug === slugInput.value) || CITIES[0];
+        lat = c.lat; lng = c.lng; tz = c.tzOffset;
+        placeLabel = `${c.name}, ${c.region}`;
+      }
+
+      const k = calculateKundli(dateStr, timeStr, lat, lng, tz);
+      currentKundli = k;
+      const moon = k.planets.find((p) => p.key === 'Moon')!;
+      const arch = getArchetype(k);
+      const nakSlug = NAKSHATRAS[moon.nakshatraIndex].slug;
+
+      document.getElementById('archetype-badge')!.textContent = `✦ ${arch.title}`;
+      document.getElementById('summary-title')!.textContent = nameInput
+        ? `${nameInput}'s Cosmic Blueprint`
+        : `${k.ascendantRashi.name} Lagna • ${k.moonRashi.name} Moon`;
+      document.getElementById('summary-meta')!.textContent =
+        `${dateStr} • ${timeStr} • ${placeLabel} • Lahiri ${k.ayanamsaFormatted}`;
+
+      const vargText =
+        k.vargottamaPlanets.length > 0
+          ? `${k.vargottamaPlanets.length} Vargottama (${k.vargottamaPlanets.join(', ')})`
+          : `Pada ${k.navamsaAscendantPada} Navamsa`;
+      document.getElementById('d9-summary-pill')!.textContent =
+        `D-9 Lagna: ${k.navamsaAscendantRashi.name} • ${vargText}`;
+
+      document.getElementById('core-cards')!.innerHTML = [
+        { k: 'Lagna (D-1)', v: `${k.ascendantRashi.symbol} ${k.ascendantRashi.name}`, s: `${k.ascendantRashi.vedicName} • ${k.ascendantDegreeFormatted}`, href: '' },
+        { k: 'Navamsa (D-9)', v: `${k.navamsaAscendantRashi.symbol} ${k.navamsaAscendantRashi.name}`, s: vargText, href: '' },
+        { k: 'Janma Nakshatra', v: moon.nakshatraName, s: `Moon ${k.moonRashi.name} • P${moon.pada} →`, href: `/nakshatra/${nakSlug}/` },
+        { k: 'Active Mahadasha', v: k.currentMahadasha.lord, s: k.currentAntardasha ? `Sub: ${k.currentAntardasha.antardashaLord}` : `Till ${fmtDate(k.currentMahadasha.end)}`, href: '' },
+      ]
+        .map((c) => {
+          const inner = `
+            <p class="text-[11px] font-bold uppercase tracking-wider opacity-65">${c.k}</p>
+            <p class="mt-1 font-display text-lg sm:text-xl font-extrabold truncate">${c.v}</p>
+            <p class="text-xs font-bold text-[var(--accent)] mt-0.5 truncate">${c.s}</p>
+          `;
+          return c.href
+            ? `<a href="${c.href}" class="neo-card neo-card-interactive p-3.5 sm:p-4 block">${inner}</a>`
+            : `<div class="neo-card p-3.5 sm:p-4">${inner}</div>`;
+        })
+        .join('');
+
+      document.getElementById('planet-table-body')!.innerHTML = k.planets
+        .map((p) => {
+          const badge =
+            p.dignity === 'Exalted'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              : p.dignity === 'Own Sign'
+              ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+              : p.dignity === 'Debilitated'
+              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+              : 'bg-black/5 dark:bg-white/10 opacity-80';
+          return `
+            <tr class="hover:bg-[var(--surface-tint)]/60 transition">
+              <td class="py-3 pr-4 font-bold whitespace-nowrap">${p.name} ${p.retrograde ? '<span class="text-xs text-[var(--accent)] font-mono-astro">(R)</span>' : ''}</td>
+              <td class="py-3 px-3 font-medium whitespace-nowrap">${p.rashi.symbol} ${p.rashi.name} <span class="text-xs opacity-60">(${p.rashi.vedicName})</span></td>
+              <td class="py-3 px-3 font-mono-astro text-xs whitespace-nowrap">${p.degreeFormatted}</td>
+              <td class="py-3 px-3 font-bold whitespace-nowrap">House ${p.house}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <span class="font-medium">${p.navamsaRashi.symbol} ${p.navamsaRashi.name}</span>
+                <span class="text-xs opacity-60"> (H${p.navamsaHouse})</span>
+                ${p.isVargottama ? '<span class="ml-1 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[var(--marigold)] text-[#140D26]">Vargottama ✦</span>' : ''}
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap">${p.nakshatraName} <span class="text-xs opacity-60">P${p.pada}</span></td>
+              <td class="py-3 pl-3 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${badge}">${p.dignity}</span></td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const d = k.doshas;
+      document.getElementById('dosha-cards')!.innerHTML = [
+        { t: 'Manglik Check', s: d.manglik.severity, tone: d.manglik.severity === 'None' ? 'ok' : d.manglik.severity === 'Mild / Cancelled' ? 'warn' : 'hot', txt: d.manglik.summary },
+        { t: 'Live Sade Sati', s: d.sadeSati.active ? d.sadeSati.phase : 'All Clear', tone: d.sadeSati.active ? 'warn' : 'ok', txt: d.sadeSati.summary },
+        { t: 'Kaal Sarp Axis', s: d.kaalSarp.present ? d.kaalSarp.type : 'Clear', tone: d.kaalSarp.present ? 'warn' : 'ok', txt: d.kaalSarp.summary },
+      ]
+        .map((x) => {
+          const pill =
+            x.tone === 'ok'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+              : x.tone === 'warn'
+              ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+              : 'bg-rose-500/15 text-rose-700 dark:text-rose-300';
+          return `
+            <div class="neo-card p-5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-extrabold text-lg">${x.t}</h3>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${pill}">${x.s}</span>
+              </div>
+              <p class="mt-2.5 text-xs sm:text-sm opacity-80 leading-relaxed">${x.txt}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('yoga-list')!.innerHTML = d.yogas
+        .map(
+          (y) => `
+          <div class="rounded-2xl border-2 border-[var(--border-soft)] bg-[var(--surface-tint)]/70 p-4">
+            <h3 class="font-display font-bold text-base text-[var(--accent)]">✦ ${y.name}</h3>
+            <p class="mt-1 text-xs sm:text-sm opacity-85 leading-relaxed">${y.description}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('mahadasha-list')!.innerHTML = k.mahadashas
+        .map(
+          (m) => `
+          <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border-2 ${
+            m.isCurrent ? 'border-[var(--border)] bg-[var(--surface-tint)] font-bold' : 'border-[var(--border-soft)] bg-[var(--bg)]'
+          } text-xs sm:text-sm">
+            <div>
+              <span>${m.lord} (${m.hindiLord})</span>
+              ${m.isCurrent ? '<span class="ml-2 text-[10px] uppercase bg-[var(--accent)] text-white px-2 py-0.5 rounded-full">Now</span>' : ''}
+            </div>
+            <span class="font-mono-astro text-xs opacity-75">${fmtDate(m.start)} → ${fmtDate(m.end)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('antardasha-sub')!.textContent = `Inside your ${k.currentMahadasha.lord} Mahadasha`;
+      document.getElementById('antardasha-list')!.innerHTML = k.currentAntardashas
+        .map(
+          (a) => `
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border-2 ${
+            a.isCurrent ? 'border-[var(--border)] bg-[var(--surface-tint)] font-bold' : 'border-[var(--border-soft)] bg-[var(--bg)]'
+          } text-xs">
+            <span>${a.mahadashaLord} / ${a.antardashaLord}</span>
+            <span class="font-mono-astro opacity-75">${fmtDate(a.start)} → ${fmtDate(a.end)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      renderPlainGuide();
+      renderChartAndInspector();
+      resetChatWithOpening();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderAll();
+    });
+
+    document.getElementById('pandit-ask-form')!.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('pandit-question') as HTMLInputElement;
+      if (!input.value.trim()) return;
+      const val = input.value;
+      input.value = '';
+      submitPanditQuestion(val, true);
+    });
+
+    document.getElementById('clear-chat-btn')!.addEventListener('click', () => {
+      resetChatWithOpening();
+    });
+
+    document.getElementById('chart-tab-d1')!.addEventListener('click', () => {
+      chartType = 'd1';
+      renderChartAndInspector();
+    });
+
+    document.getElementById('chart-tab-d9')!.addEventListener('click', () => {
+      chartType = 'd9';
+      renderChartAndInspector();
+    });
+
+    document.getElementById('style-north')!.addEventListener('click', () => {
+      chartStyle = 'north';
+      renderChartAndInspector();
+    });
+
+    document.getElementById('style-south')!.addEventListener('click', () => {
+      chartStyle = 'south';
+      renderChartAndInspector();
+    });
+
+    document.getElementById('lang-en')!.addEventListener('click', () => {
+      langMode = 'en';
+      document.getElementById('lang-en')!.className = 'px-3 py-1.5 rounded-lg bg-[#FF5A1F] text-white cursor-pointer';
+      document.getElementById('lang-hi')!.className = 'px-3 py-1.5 rounded-lg text-white/80 hover:text-white cursor-pointer';
+      renderPlainGuide();
+      renderChartAndInspector();
+      resetChatWithOpening();
+    });
+
+    document.getElementById('lang-hi')!.addEventListener('click', () => {
+      langMode = 'hi';
+      document.getElementById('lang-hi')!.className = 'px-3 py-1.5 rounded-lg bg-[#FF5A1F] text-white cursor-pointer';
+      document.getElementById('lang-en')!.className = 'px-3 py-1.5 rounded-lg text-white/80 hover:text-white cursor-pointer';
+      renderPlainGuide();
+      renderChartAndInspector();
+      resetChatWithOpening();
+    });
+
+    document.querySelectorAll('.pandit-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-question');
+        if (q) submitPanditQuestion(q, true);
+      });
+    });
+
+    document.getElementById('share-card-btn')!.addEventListener('click', () => {
+      if (!currentKundli) return;
+      const name = (document.getElementById('user-name') as HTMLInputElement).value.trim();
+      void downloadCosmicCardPng(currentKundli, name);
+    });
+
+    document.getElementById('print-btn')!.addEventListener('click', () => window.print());
+    renderAll();
+  </script>
+</BaseLayout>

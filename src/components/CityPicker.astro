@@ -1,0 +1,87 @@
+---
+import { CITIES } from '../data/cities';
+
+interface Props {
+  idPrefix: string;
+  label?: string;
+  defaultSlug?: string;
+  allowCustom?: boolean;
+}
+
+const { idPrefix, label = 'Birth Place', defaultSlug = 'lucknow', allowCustom = false } = Astro.props;
+const defaultCity = CITIES.find((c) => c.slug === defaultSlug) || CITIES[0];
+---
+
+<div class="relative city-picker" data-prefix={idPrefix} data-allow-custom={allowCustom ? 'true' : 'false'}>
+  <label for={`${idPrefix}-search`} class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">
+    {label}
+  </label>
+  <input
+    id={`${idPrefix}-search`}
+    type="text"
+    autocomplete="off"
+    value={`${defaultCity.name}, ${defaultCity.region}`}
+    placeholder="Type city (e.g. Lucknow, Mumbai...)"
+    class="w-full px-3.5 py-2.5 text-sm font-medium neo-input"
+  />
+  <input id={`${idPrefix}-slug`} type="hidden" value={defaultCity.slug} />
+
+  <ul
+    id={`${idPrefix}-list`}
+    class="hidden absolute z-50 left-0 right-0 mt-1.5 max-h-60 overflow-y-auto rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_var(--shadow-ink)] divide-y divide-[var(--border-soft)] text-sm"
+  >
+  </ul>
+</div>
+
+<script>
+  import { CITIES } from '../data/cities';
+
+  document.querySelectorAll('.city-picker').forEach((wrapper) => {
+    const prefix = wrapper.getAttribute('data-prefix')!;
+    const allowCustom = wrapper.getAttribute('data-allow-custom') === 'true';
+    const search = document.getElementById(`${prefix}-search`) as HTMLInputElement;
+    const hidden = document.getElementById(`${prefix}-slug`) as HTMLInputElement;
+    const list = document.getElementById(`${prefix}-list`) as HTMLUListElement;
+
+    function renderList(q: string) {
+      const term = q.trim().toLowerCase();
+      const matches = CITIES.filter(
+        (c) => c.name.toLowerCase().includes(term) || c.region.toLowerCase().includes(term)
+      ).slice(0, 10);
+
+      list.innerHTML =
+        matches
+          .map(
+            (c) => `
+          <li data-slug="${c.slug}" data-label="${c.name}, ${c.region}" class="px-3.5 py-2.5 hover:bg-[var(--surface-tint)] cursor-pointer flex items-center justify-between gap-2">
+            <span class="font-semibold">${c.name}</span>
+            <span class="text-xs opacity-65">${c.region}</span>
+          </li>
+        `
+          )
+          .join('') +
+        (allowCustom
+          ? `<li data-slug="custom" data-label="Custom Coordinates (Lat / Lng)" class="px-3.5 py-2.5 hover:bg-[var(--surface-tint)] cursor-pointer font-bold text-[var(--accent)]">✦ Enter Custom Lat / Lng Coordinates</li>`
+          : '');
+
+      list.classList.remove('hidden');
+
+      list.querySelectorAll('li').forEach((li) => {
+        li.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          hidden.value = li.getAttribute('data-slug') || 'lucknow';
+          search.value = li.getAttribute('data-label') || '';
+          list.classList.add('hidden');
+          hidden.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    }
+
+    search.addEventListener('focus', () => {
+      search.select();
+      renderList('');
+    });
+    search.addEventListener('input', () => renderList(search.value));
+    search.addEventListener('blur', () => setTimeout(() => list.classList.add('hidden'), 140));
+  });
+</script>

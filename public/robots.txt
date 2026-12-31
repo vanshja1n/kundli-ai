@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kundliai.pages.dev/sitemap-index.xml

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CityPicker from '../components/CityPicker.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Free 36-Point Ashtakoota Gun Milan Calculator',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<BaseLayout
+  title="Free 36-Point Gun Milan (Kundli Matching) — Kundli AI"
+  description="Instant 36-point Ashtakoota Kundli Matching with radial compatibility gauge, all 8 Koota progress bars, and mutual Manglik comparison — 100% browser-calculated by Kundli AI."
+  canonicalPath="/gun-milan/"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Gun Milan', path: '/gun-milan/' }]}
+  schemaJson={schema}
+>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[var(--border)] bg-[var(--marigold)] text-[#140D26]">
+      ♡ 36-Point Ashtakoota Match
+    </span>
+    <h1 class="mt-3 font-display text-4xl sm:text-5xl font-extrabold">Vedic Gun Milan</h1>
+    <p class="mt-2 text-base opacity-75 max-w-2xl">
+      Real Sidereal Moon Nakshatra matching across all 8 Kootas + mutual Manglik status — instant, private, zero paywalls.
+    </p>
+
+    <form id="milan-form" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="neo-card p-5 space-y-3">
+        <h2 class="font-display font-extrabold text-xl text-[var(--accent)]">Partner 1 (Groom)</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
+            <input id="g-date" type="date" value="1996-05-12" required class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
+            <input id="g-time" type="time" value="08:15" required class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+        </div>
+        <CityPicker idPrefix="g-city" label="Birth City" defaultSlug="new-delhi" />
+      </div>
+
+      <div class="neo-card p-5 space-y-3">
+        <h2 class="font-display font-extrabold text-xl text-[var(--accent)]">Partner 2 (Bride)</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
+            <input id="b-date" type="date" value="1998-11-20" required class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
+            <input id="b-time" type="time" value="14:40" required class="w-full px-3 py-2 text-sm neo-input" />
+          </div>
+        </div>
+        <CityPicker idPrefix="b-city" label="Birth City" defaultSlug="lucknow" />
+      </div>
+
+      <div class="md:col-span-2">
+        <button type="submit" class="neo-btn px-8 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
+          Calculate Match Score ♡
+        </button>
+      </div>
+    </form>
+
+    <div id="milan-results" class="mt-8 space-y-6"></div>
+  </section>
+
+  <script>
+    import { CITIES } from '../data/cities';
+    import { calculateGunMilan } from '../lib/gunMilan';
+
+    const form = document.getElementById('milan-form') as HTMLFormElement;
+    const out = document.getElementById('milan-results')!;
+
+    function runMilan() {
+      const gSlug = (document.getElementById('g-city-slug') as HTMLInputElement).value;
+      const bSlug = (document.getElementById('b-city-slug') as HTMLInputElement).value;
+      const gCity = CITIES.find((c) => c.slug === gSlug) || CITIES[0];
+      const bCity = CITIES.find((c) => c.slug === bSlug) || CITIES[0];
+
+      const res = calculateGunMilan(
+        { date: (document.getElementById('g-date') as HTMLInputElement).value, time: (document.getElementById('g-time') as HTMLInputElement).value, lat: gCity.lat, lng: gCity.lng, tz: gCity.tzOffset },
+        { date: (document.getElementById('b-date') as HTMLInputElement).value, time: (document.getElementById('b-time') as HTMLInputElement).value, lat: bCity.lat, lng: bCity.lng, tz: bCity.tzOffset }
+      );
+
+      const gMoon = res.groom.planets.find((p) => p.key === 'Moon')!;
+      const bMoon = res.bride.planets.find((p) => p.key === 'Moon')!;
+      const pct = Math.round((res.totalPoints / 36) * 100);
+      const circ = 2 * Math.PI * 52;
+      const dashOffset = circ - (pct / 100) * circ;
+
+      out.innerHTML = `
+        <div class="neo-card-cosmic p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFB800] text-[#140D26]">✦ ${res.badge}</span>
+            <h2 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold">${res.verdictTitle}</h2>
+            <p class="mt-2 text-sm text-white/80 max-w-lg leading-relaxed">${res.verdictSummary}</p>
+          </div>
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" />
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#FFB800" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}" />
+            </svg>
+            <div class="absolute text-center">
+              <span class="font-display text-3xl font-extrabold text-[#FFB800]">${res.totalPoints}</span>
+              <span class="block text-[11px] font-mono-astro text-white/70">/ 36 GUNAS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="neo-card p-4">
+            <p class="text-[11px] font-bold uppercase opacity-60">Partner 1 (Groom)</p>
+            <p class="font-display font-bold text-lg mt-0.5">${gMoon.rashi.symbol} ${gMoon.rashi.name} • ${gMoon.nakshatraName} P${gMoon.pada}</p>
+            <p class="text-xs font-bold text-[var(--accent)] mt-1">Manglik: ${res.groom.doshas.manglik.severity}</p>
+          </div>
+          <div class="neo-card p-4">
+            <p class="text-[11px] font-bold uppercase opacity-60">Partner 2 (Bride)</p>
+            <p class="font-display font-bold text-lg mt-0.5">${bMoon.rashi.symbol} ${bMoon.rashi.name} • ${bMoon.nakshatraName} P${bMoon.pada}</p>
+            <p class="text-xs font-bold text-[var(--accent)] mt-1">Manglik: ${res.bride.doshas.manglik.severity}</p>
+          </div>
+        </div>
+
+        <div class="neo-card p-5 sm:p-6 space-y-4">
+          <h3 class="font-display text-2xl font-extrabold">8-Koota Breakdown</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${res.kootas
+              .map((k) => {
+                const w = Math.round((k.points / k.maxPoints) * 100);
+                return `
+                <div class="rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg)] p-4">
+                  <div class="flex items-center justify-between text-sm font-bold">
+                    <span>${k.name} <span class="opacity-55 text-xs">(${k.hindiName})</span></span>
+                    <span class="font-mono-astro text-[var(--accent)]">${k.points} / ${k.maxPoints}</span>
+                  </div>
+                  <p class="text-xs opacity-70 mt-0.5">${k.meaning}</p>
+                  <div class="mt-2.5 h-2.5 w-full rounded-full bg-[var(--border-soft)]/60 overflow-hidden">
+                    <div class="h-full rounded-full ${w >= 50 ? 'bg-[var(--teal)]' : 'bg-[var(--accent)]'}" style="width:${w}%"></div>
+                  </div>
+                  <p class="mt-1.5 text-[11px] font-bold opacity-80">${k.verdict}</p>
+                </div>
+              `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); runMilan(); });
+    runMilan();
+  </script>
+</BaseLayout>

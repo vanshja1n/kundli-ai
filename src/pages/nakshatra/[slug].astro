@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { NAKSHATRA_GUIDES, type NakshatraGuide } from '../../data/nakshatras';
+
+export function getStaticPaths() {
+  return NAKSHATRA_GUIDES.map((nak) => ({ params: { slug: nak.slug }, props: { nak } }));
+}
+
+interface Props { nak: NakshatraGuide; }
+const { nak } = Astro.props;
+const prev = NAKSHATRA_GUIDES[(nak.index + 26) % 27];
+const next = NAKSHATRA_GUIDES[(nak.index + 1) % 27];
+---
+
+<BaseLayout
+  title={`${nak.name} Nakshatra (${nak.hindi}) — Personality, Lord & Baby Names — Kundli AI`}
+  description={`Complete Vedic guide to ${nak.name} Nakshatra: ruled by ${nak.lord}, deity ${nak.deity}, lucky baby name syllables (${nak.syllables.join(', ')}), and core personality traits on Kundli AI.`}
+  canonicalPath={`/nakshatra/${nak.slug}/`}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: '27 Nakshatras', path: '/nakshatra/' },
+    { name: nak.name, path: `/nakshatra/${nak.slug}/` },
+  ]}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <nav class="text-xs font-bold opacity-65 mb-4">
+      <a href="/" class="hover:text-[var(--accent)]">Home</a> / <a href="/nakshatra/" class="hover:text-[var(--accent)]">Nakshatras</a> / <span class="text-[var(--accent)]">{nak.name}</span>
+    </nav>
+
+    <div class="neo-card-cosmic p-6 sm:p-8">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFB800] text-[#140D26]">
+        ★ Nakshatra #{nak.index + 1} of 27
+      </span>
+      <h1 class="mt-3 font-display text-4xl sm:text-5xl font-extrabold">{nak.name} <span class="text-[#FFB800]">({nak.hindi})</span></h1>
+      <p class="mt-3 text-base text-white/85 max-w-2xl leading-relaxed">{nak.vibe}</p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="neo-card p-4">
+        <p class="text-[11px] font-bold uppercase opacity-60">Ruling Planet</p>
+        <p class="mt-1 font-display text-lg font-extrabold text-[var(--accent)]">{nak.lord}</p>
+      </div>
+      <div class="neo-card p-4">
+        <p class="text-[11px] font-bold uppercase opacity-60">Zodiac Rashi</p>
+        <p class="mt-1 font-display text-lg font-extrabold">{nak.rashi}</p>
+      </div>
+      <div class="neo-card p-4">
+        <p class="text-[11px] font-bold uppercase opacity-60">Vedic Deity</p>
+        <p class="mt-1 font-display text-lg font-extrabold">{nak.deity}</p>
+      </div>
+      <div class="neo-card p-4">
+        <p class="text-[11px] font-bold uppercase opacity-60">Symbol</p>
+        <p class="mt-1 font-display text-lg font-extrabold">{nak.symbol}</p>
+      </div>
+    </div>
+
+    <div class="mt-6 neo-card p-6 bg-[var(--surface-tint)]">
+      <h2 class="font-display text-2xl font-extrabold">Lucky Baby Name Syllables (4 Padas)</h2>
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {nak.syllables.map((s, idx) => (
+          <div class="rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 text-center">
+            <span class="text-[11px] font-bold uppercase opacity-60 block">Pada {idx + 1}</span>
+            <span class="font-display text-2xl font-extrabold text-[var(--accent)]">{s}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-sm font-medium">
+        <strong>Modern Indian Name Ideas:</strong> {nak.sampleNames}
+      </p>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+      <a href={`/nakshatra/${prev.slug}/`} class="neo-btn px-4 py-2 rounded-xl bg-[var(--surface)] text-xs font-bold">← {prev.name}</a>
+      <a href="/#kundli-calculator" class="neo-btn px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold">Check Your Nakshatra Free ✦</a>
+      <a href={`/nakshatra/${next.slug}/`} class="neo-btn px-4 py-2 rounded-xl bg-[var(--surface)] text-xs font-bold">{next.name} →</a>
+    </div>
+  </section>
+</BaseLayout>

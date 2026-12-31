@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CityPicker from '../components/CityPicker.astro';
+---
+
+<BaseLayout
+  title="Free Manglik Dosha Checker (With Cancellation Rules) & Live Sade Sati — Kundli AI"
+  description="Honest, no-fear Manglik Dosha calculator checking Lagna, Moon, and classical Bhanga cancellation factors plus live Shani Sade Sati — free on Kundli AI."
+  canonicalPath="/manglik-dosha/"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Manglik & Sade Sati', path: '/manglik-dosha/' }]}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[var(--border)] bg-[var(--marigold)] text-[#140D26]">
+      ♂ No Fearmongering • Includes Bhanga Rules
+    </span>
+    <h1 class="mt-3 font-display text-4xl sm:text-5xl font-extrabold">Manglik &amp; Live Sade Sati</h1>
+    <p class="mt-2 text-base opacity-75">
+      Cheap calculators scream "Manglik!" on half of all charts because they skip classical cancellation rules. We check Mars from both Lagna &amp; Moon plus protective Jupiter/sign cancellations.
+    </p>
+
+    <form id="dosha-form" class="mt-6 neo-card p-5 grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+      <div>
+        <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
+        <input id="d-date" type="date" value="1997-03-22" required class="w-full px-3 py-2.5 text-sm neo-input" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
+        <input id="d-time" type="time" value="11:10" required class="w-full px-3 py-2.5 text-sm neo-input" />
+      </div>
+      <CityPicker idPrefix="d-city" label="Birth City" defaultSlug="jaipur" />
+      <button type="submit" class="neo-btn w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] text-white font-bold text-sm">
+        Check Now ✦
+      </button>
+    </form>
+
+    <div id="dosha-output" class="mt-8 space-y-6"></div>
+  </section>
+
+  <script>
+    import { CITIES } from '../data/cities';
+    import { calculateKundli } from '../lib/vedicEngine';
+
+    const form = document.getElementById('dosha-form') as HTMLFormElement;
+    const out = document.getElementById('dosha-output')!;
+
+    function check() {
+      const slug = (document.getElementById('d-city-slug') as HTMLInputElement).value;
+      const city = CITIES.find((c) => c.slug === slug) || CITIES[0];
+      const k = calculateKundli(
+        (document.getElementById('d-date') as HTMLInputElement).value,
+        (document.getElementById('d-time') as HTMLInputElement).value,
+        city.lat, city.lng, city.tzOffset
+      );
+      const m = k.doshas.manglik;
+      const s = k.doshas.sadeSati;
+      const mars = k.planets.find((p) => p.key === 'Mars')!;
+
+      out.innerHTML = `
+        <div class="neo-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-2xl font-extrabold">Manglik (Kuja) Verdict</h2>
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold ${
+              m.severity === 'None' ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : m.severity === 'Mild / Cancelled' ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300' : 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
+            }">${m.severity}</span>
+          </div>
+          <p class="mt-3 text-sm opacity-85 leading-relaxed">${m.summary}</p>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg)]">
+              <span class="opacity-60 block">Mars Placement</span>
+              <strong class="text-sm">${mars.rashi.name} (${mars.dignity})</strong>
+            </div>
+            <div class="p-3.5 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg)]">
+              <span class="opacity-60 block">From Lagna</span>
+              <strong class="text-sm">House ${m.marsHouseLagna} ${m.fromLagna ? '• Manglik' : '• Clear'}</strong>
+            </div>
+            <div class="p-3.5 rounded-xl border-2 border-[var(--border-soft)] bg-[var(--bg)]">
+              <span class="opacity-60 block">From Moon</span>
+              <strong class="text-sm">House ${m.marsHouseMoon} ${m.fromMoon ? '• Manglik' : '• Clear'}</strong>
+            </div>
+          </div>
+          ${
+            m.cancellations.length > 0
+              ? `<div class="mt-4 p-4 rounded-xl border-2 border-emerald-500/40 bg-emerald-500/10">
+                  <p class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-300">✦ Classical Cancellations Active</p>
+                  <ul class="mt-1.5 space-y-1 text-xs sm:text-sm">${m.cancellations.map((c) => `<li>• ${c}</li>`).join('')}</ul>
+                </div>`
+              : ''
+          }
+        </div>
+
+        <div class="neo-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-2xl font-extrabold">Live Shani Sade Sati</h2>
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold ${s.active ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'}">
+              ${s.active ? s.phase : 'Not Active'}
+            </span>
+          </div>
+          <p class="mt-3 text-sm opacity-85 leading-relaxed">${s.summary}</p>
+        </div>
+      `;
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); check(); });
+    check();
+  </script>
+</BaseLayout>
