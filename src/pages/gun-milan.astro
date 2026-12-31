@@ -31,14 +31,14 @@ const schema = {
     <form id="milan-form" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="neo-card p-5 space-y-3">
         <h2 class="font-display font-extrabold text-xl text-[var(--accent)]">Partner 1 (Groom)</h2>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
-            <input id="g-date" type="date" value="1996-05-12" required class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="g-date" type="date" value="1996-05-12" required class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm neo-input" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
-            <input id="g-time" type="time" value="08:15" required class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="g-time" type="time" value="08:15" required class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm neo-input" />
           </div>
         </div>
         <CityPicker idPrefix="g-city" label="Birth City" defaultSlug="new-delhi" />
@@ -46,21 +46,21 @@ const schema = {
 
       <div class="neo-card p-5 space-y-3">
         <h2 class="font-display font-extrabold text-xl text-[var(--accent)]">Partner 2 (Bride)</h2>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="min-w-0">
             <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Date</label>
-            <input id="b-date" type="date" value="1998-11-20" required class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="b-date" type="date" value="1998-11-20" required class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm neo-input" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold uppercase opacity-75 mb-1">Birth Time</label>
-            <input id="b-time" type="time" value="14:40" required class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="b-time" type="time" value="14:40" required class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm neo-input" />
           </div>
         </div>
         <CityPicker idPrefix="b-city" label="Birth City" defaultSlug="lucknow" />
       </div>
 
       <div class="md:col-span-2">
-        <button type="submit" class="neo-btn px-8 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
+        <button type="submit" class="neo-btn w-full sm:w-auto px-8 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
           Calculate Match Score ♡
         </button>
       </div>

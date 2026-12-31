@@ -150,21 +150,21 @@ const schemas = [...baseSchemas, ...extraSchemas];
       </div>
 
       <!-- Mobile Quick Strip -->
-      <nav class="md:hidden border-t border-[var(--border-soft)] px-4 py-2 flex items-center gap-4 text-xs font-bold overflow-x-auto" aria-label="Mobile navigation">
-        <a href="/" class="whitespace-nowrap hover:text-[var(--accent)]">Kundli</a>
-        <a href="/gun-milan/" class="whitespace-nowrap hover:text-[var(--accent)]">Gun Milan</a>
-        <a href="/manglik-dosha/" class="whitespace-nowrap hover:text-[var(--accent)]">Manglik</a>
-        <a href="/panchang/" class="whitespace-nowrap hover:text-[var(--accent)]">Panchang</a>
-        <a href="/nakshatra/" class="whitespace-nowrap hover:text-[var(--accent)]">Nakshatras</a>
+      <nav class="md:hidden border-t border-[var(--border-soft)] px-3 py-2 flex items-center justify-between gap-2 text-xs font-bold overflow-x-auto no-scrollbar" aria-label="Mobile navigation">
+        <a href="/" class="whitespace-nowrap px-2 py-1 rounded-lg hover:text-[var(--accent)]">Kundli</a>
+        <a href="/gun-milan/" class="whitespace-nowrap px-2 py-1 rounded-lg hover:text-[var(--accent)]">Gun Milan</a>
+        <a href="/manglik-dosha/" class="whitespace-nowrap px-2 py-1 rounded-lg hover:text-[var(--accent)]">Manglik</a>
+        <a href="/panchang/" class="whitespace-nowrap px-2 py-1 rounded-lg hover:text-[var(--accent)]">Panchang</a>
+        <a href="/nakshatra/" class="whitespace-nowrap px-2 py-1 rounded-lg hover:text-[var(--accent)]">Nakshatras</a>
       </nav>
     </header>
 
-    <main class="flex-1">
+    <main class="flex-1 overflow-x-clip">
       <slot />
     </main>
 
-    <footer class="border-t-2 border-[var(--border)] bg-[var(--bg-alt)] mt-20 no-print">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+    <footer class="border-t-2 border-[var(--border)] bg-[var(--bg-alt)] mt-12 sm:mt-20 no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-sm">
         <div>
           <p class="font-display font-extrabold text-xl">Kundli AI ✦</p>
           <p class="mt-2 opacity-75 leading-relaxed">

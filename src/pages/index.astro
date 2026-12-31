@@ -70,99 +70,99 @@ const schema = [
   schemaJson={schema}
 >
   <!-- Playful Bold Hero -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-6 no-print">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-10 pb-3 sm:pb-6 no-print">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
       <div class="lg:col-span-8">
-        <div class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border-2 border-[var(--border)] bg-[var(--marigold)] text-[#140D26]">
+        <div class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 sm:px-3.5 py-1.5 rounded-full border-2 border-[var(--border)] bg-[var(--marigold)] text-[#140D26]">
           <span>✦ Kundli AI</span>
           <span>•</span>
           <span>D-1 + D-9 Navamsa</span>
           <span>•</span>
           <span>100% Free &amp; Private</span>
         </div>
-        <h1 class="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
+        <h1 class="mt-3 sm:mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
           Your Vedic Kundli, <span class="text-[var(--accent)] italic">actually</span> explained.
         </h1>
-        <p class="mt-4 text-sm sm:text-lg opacity-80 max-w-2xl leading-relaxed">
+        <p class="mt-3 sm:mt-4 text-sm sm:text-lg opacity-80 max-w-2xl leading-relaxed">
           Precision Lahiri math computed on your device in milliseconds — then translated into clear, everyday English or Hinglish. Explore your D-1 Lagna &amp; D-9 Navamsa charts, read your Plain-English Life Guide, and chat interactively with Kundli AI.
         </p>
       </div>
 
       <!-- Playful Floating Quick-Tools Cluster -->
-      <div class="lg:col-span-4 grid grid-cols-2 gap-3 no-print">
-        <a href="/gun-milan/" class="neo-card neo-card-interactive p-4 block bg-[var(--surface-tint)]">
-          <span class="text-xl">♡</span>
-          <p class="font-display font-bold text-base mt-1">Gun Milan</p>
-          <p class="text-xs opacity-70">36-Point Match</p>
+      <div class="lg:col-span-4 grid grid-cols-2 gap-2.5 sm:gap-3 no-print">
+        <a href="/gun-milan/" class="neo-card neo-card-interactive p-3 sm:p-4 block bg-[var(--surface-tint)]">
+          <span class="text-lg sm:text-xl">♡</span>
+          <p class="font-display font-bold text-sm sm:text-base mt-0.5 sm:mt-1">Gun Milan</p>
+          <p class="text-[11px] sm:text-xs opacity-70">36-Point Match</p>
         </a>
-        <a href="/manglik-dosha/" class="neo-card neo-card-interactive p-4 block">
-          <span class="text-xl">♂</span>
-          <p class="font-display font-bold text-base mt-1">Manglik</p>
-          <p class="text-xs opacity-70">+ Cancellation</p>
+        <a href="/manglik-dosha/" class="neo-card neo-card-interactive p-3 sm:p-4 block">
+          <span class="text-lg sm:text-xl">♂</span>
+          <p class="font-display font-bold text-sm sm:text-base mt-0.5 sm:mt-1">Manglik</p>
+          <p class="text-[11px] sm:text-xs opacity-70">+ Cancellation</p>
         </a>
-        <a href="/panchang/" class="neo-card neo-card-interactive p-4 block">
-          <span class="text-xl">☀</span>
-          <p class="font-display font-bold text-base mt-1">Panchang</p>
-          <p class="text-xs opacity-70">{CITIES.length} Live Cities</p>
+        <a href="/panchang/" class="neo-card neo-card-interactive p-3 sm:p-4 block">
+          <span class="text-lg sm:text-xl">☀</span>
+          <p class="font-display font-bold text-sm sm:text-base mt-0.5 sm:mt-1">Panchang</p>
+          <p class="text-[11px] sm:text-xs opacity-70">{CITIES.length} Live Cities</p>
         </a>
-        <a href="/nakshatra/" class="neo-card neo-card-interactive p-4 block bg-[var(--surface-tint)]">
-          <span class="text-xl">★</span>
-          <p class="font-display font-bold text-base mt-1">27 Stars</p>
-          <p class="text-xs opacity-70">Baby Names</p>
+        <a href="/nakshatra/" class="neo-card neo-card-interactive p-3 sm:p-4 block bg-[var(--surface-tint)]">
+          <span class="text-lg sm:text-xl">★</span>
+          <p class="font-display font-bold text-sm sm:text-base mt-0.5 sm:mt-1">27 Stars</p>
+          <p class="text-[11px] sm:text-xs opacity-70">Baby Names</p>
         </a>
       </div>
     </div>
   </section>
 
   <!-- Calculator Form Card -->
-  <section id="kundli-calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-    <div class="neo-card p-5 sm:p-7 no-print">
-      <form id="kundli-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-3">
+  <section id="kundli-calculator" class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+    <div class="neo-card p-4 sm:p-7 no-print">
+      <form id="kundli-form" class="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+        <div class="col-span-2 md:col-span-3 min-w-0">
           <label for="user-name" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Your Name</label>
-          <input id="user-name" type="text" placeholder="e.g. Aarav" class="w-full px-3.5 py-2.5 text-sm font-medium neo-input" />
+          <input id="user-name" type="text" placeholder="e.g. Aarav" class="w-full px-3.5 py-2.5 text-base sm:text-sm font-medium neo-input" />
         </div>
 
-        <div class="md:col-span-2">
+        <div class="col-span-1 md:col-span-2 min-w-0">
           <label for="birth-date" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Birth Date</label>
-          <input id="birth-date" type="date" value="1998-08-15" required class="w-full px-3 py-2.5 text-sm font-medium neo-input" />
+          <input id="birth-date" type="date" value="1998-08-15" required class="w-full px-2.5 sm:px-3 py-2.5 text-base sm:text-sm font-medium neo-input" />
         </div>
 
-        <div class="md:col-span-2">
+        <div class="col-span-1 md:col-span-2 min-w-0">
           <label for="birth-time" class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-1.5">Birth Time</label>
-          <input id="birth-time" type="time" value="09:30" required class="w-full px-3 py-2.5 text-sm font-medium neo-input" />
+          <input id="birth-time" type="time" value="09:30" required class="w-full px-2.5 sm:px-3 py-2.5 text-base sm:text-sm font-medium neo-input" />
         </div>
 
-        <div class="md:col-span-3">
+        <div class="col-span-2 md:col-span-3 min-w-0">
           <CityPicker idPrefix="birth-city" label="Birth City (Searchable)" defaultSlug="lucknow" allowCustom={true} />
         </div>
 
-        <div class="md:col-span-2">
-          <button type="submit" class="neo-btn w-full py-2.5 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
+        <div class="col-span-2 md:col-span-2">
+          <button type="submit" class="neo-btn w-full py-3 sm:py-2.5 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm">
             Reveal Chart ✦
           </button>
         </div>
 
         <!-- Custom Coordinates Drawer -->
-        <div id="custom-coords" class="hidden md:col-span-12 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--border-soft)]">
-          <div>
+        <div id="custom-coords" class="hidden col-span-2 md:col-span-12 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--border-soft)]">
+          <div class="min-w-0">
             <label for="custom-lat" class="block text-xs font-bold opacity-75 mb-1">Latitude (°N positive)</label>
-            <input id="custom-lat" type="number" step="0.0001" value="26.8467" class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="custom-lat" type="number" step="0.0001" value="26.8467" class="w-full px-3 py-2 text-base sm:text-sm neo-input" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label for="custom-lng" class="block text-xs font-bold opacity-75 mb-1">Longitude (°E positive)</label>
-            <input id="custom-lng" type="number" step="0.0001" value="80.9462" class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="custom-lng" type="number" step="0.0001" value="80.9462" class="w-full px-3 py-2 text-base sm:text-sm neo-input" />
           </div>
-          <div>
+          <div class="min-w-0">
             <label for="custom-tz" class="block text-xs font-bold opacity-75 mb-1">Timezone Offset (mins, IST=330)</label>
-            <input id="custom-tz" type="number" step="15" value="330" class="w-full px-3 py-2 text-sm neo-input" />
+            <input id="custom-tz" type="number" step="15" value="330" class="w-full px-3 py-2 text-base sm:text-sm neo-input" />
           </div>
         </div>
       </form>
     </div>
 
     <!-- Results Showcase -->
-    <div id="kundli-results" class="mt-8 space-y-8 reveal-pop">
+    <div id="kundli-results" class="mt-6 sm:mt-8 space-y-6 sm:space-y-8 reveal-pop">
       <!-- Bold Cosmic Archetype Banner -->
       <div class="neo-card-cosmic p-5 sm:p-8 relative overflow-hidden">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
@@ -236,16 +236,16 @@ const schema = [
               <p id="chart-subheading" class="text-xs font-semibold text-[var(--accent)]">✦ Tap any house to inspect its ruler &amp; planets</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto no-print">
               <!-- D-1 / D-9 Chart Tab Switcher -->
-              <div class="inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
-                <button id="chart-tab-d1" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--marigold)] text-[#140D26] cursor-pointer">D-1 Lagna</button>
-                <button id="chart-tab-d9" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer">D-9 Navamsa</button>
+              <div class="grid grid-cols-2 sm:inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
+                <button id="chart-tab-d1" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--marigold)] text-[#140D26] cursor-pointer text-center">D-1 Lagna</button>
+                <button id="chart-tab-d9" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer text-center">D-9 Navamsa</button>
               </div>
               <!-- North / South Style Switcher -->
-              <div class="inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
-                <button id="style-north" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white cursor-pointer">North</button>
-                <button id="style-south" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer">South</button>
+              <div class="grid grid-cols-2 sm:inline-flex rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-1 text-xs font-bold">
+                <button id="style-north" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--accent)] text-white cursor-pointer text-center">North</button>
+                <button id="style-south" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg opacity-75 cursor-pointer text-center">South</button>
               </div>
             </div>
           </div>
@@ -286,32 +286,32 @@ const schema = [
             </div>
 
             <!-- Topic Starter Chips -->
-            <div id="pandit-chips" class="flex flex-wrap gap-1.5 sm:gap-2 mb-3 no-print">
-              <button data-question="Give me my personality & chart overview" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Vibe &amp; Soul</button>
-              <button data-question="Should I do a job or business?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Job vs Biz</button>
-              <button data-question="How is my marriage & partner in D-9 Navamsa?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Love &amp; D-9</button>
-              <button data-question="Should I move abroad in 2027?" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Abroad 2027?</button>
-              <button data-question="Explain my D-9 Navamsa & Vargottama planets" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Navamsa D-9</button>
-              <button data-question="Give me practical zero-fear Vedic remedies" class="pandit-chip px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Zero-Fear Upay</button>
+            <div id="pandit-chips" class="flex sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 mb-3 pb-1 no-print">
+              <button data-question="Give me my personality & chart overview" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Vibe &amp; Soul</button>
+              <button data-question="Should I do a job or business?" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Job vs Biz</button>
+              <button data-question="How is my marriage & partner in D-9 Navamsa?" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Love &amp; D-9</button>
+              <button data-question="Should I move abroad in 2027?" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Abroad 2027?</button>
+              <button data-question="Explain my D-9 Navamsa & Vargottama planets" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Navamsa D-9</button>
+              <button data-question="Give me practical zero-fear Vedic remedies" class="pandit-chip shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl border-2 border-[var(--border-soft)] text-xs font-bold bg-[var(--bg)] hover:border-[var(--border)] cursor-pointer">Zero-Fear Upay</button>
             </div>
 
             <!-- Live Conversation Log -->
             <div
               id="pandit-chat-log"
-              class="max-h-[420px] overflow-y-auto space-y-3 pr-1 mb-3 scroll-smooth"
+              class="max-h-[320px] sm:max-h-[420px] overflow-y-auto space-y-3 pr-1 mb-3 scroll-smooth"
               aria-live="polite"
             ></div>
 
             <!-- Dynamic Follow-Up Chips -->
-            <div id="pandit-followups" class="flex flex-wrap gap-1.5 mb-3 no-print"></div>
+            <div id="pandit-followups" class="flex sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 mb-3 pb-0.5 no-print"></div>
 
             <!-- Free-Form Question Input -->
             <form id="pandit-ask-form" class="flex gap-2 no-print">
               <input
                 id="pandit-question"
                 type="text"
-                placeholder="Ask anything: 'Move to Canada in 2027?', 'My Saturn', 'House 10'..."
-                class="flex-1 min-w-0 px-3.5 py-2.5 text-xs sm:text-sm neo-input"
+                placeholder="Ask: 'Move to Canada in 2027?', 'Saturn', 'H10'..."
+                class="flex-1 min-w-0 px-3.5 py-2.5 text-base sm:text-sm neo-input"
               />
               <button type="submit" class="neo-btn px-4 py-2.5 rounded-xl bg-[var(--marigold)] text-[#140D26] text-xs sm:text-sm font-extrabold shrink-0">
                 Ask ✦
@@ -322,25 +322,26 @@ const schema = [
       </div>
 
       <!-- Planetary Table -->
-      <div class="neo-card p-5 sm:p-6">
+      <div class="neo-card p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
-          <h2 class="font-display text-2xl font-extrabold">Graha Sthiti (Every Planet Explained)</h2>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold">Graha Sthiti (Every Planet Explained)</h2>
           <span class="text-xs font-mono-astro opacity-65">Lahiri Chitrapaksha Ayanamsa</span>
         </div>
-        <p class="text-xs opacity-70 mb-4">
+        <p class="text-xs opacity-70 mb-3 sm:mb-4">
           Each row shows where a planet sits in your birth chart (D-1) and inner marriage/strength chart (D-9). <strong>Exalted / Own Sign</strong> = extra supportive; <strong>(R)</strong> = Retrograde (deep, inward focus); <strong>Vargottama ✦</strong> = extra reliable.
+          <span class="sm:hidden block mt-1 font-bold text-[var(--accent)]">← Swipe table horizontally →</span>
         </p>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+        <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b-2 border-[var(--border)] text-xs uppercase tracking-wider opacity-70">
-                <th class="py-2.5 pr-4">Planet</th>
-                <th class="py-2.5 px-3">D-1 Rashi</th>
-                <th class="py-2.5 px-3">Degree</th>
-                <th class="py-2.5 px-3">House</th>
-                <th class="py-2.5 px-3">Navamsa (D-9)</th>
-                <th class="py-2.5 px-3">Nakshatra</th>
-                <th class="py-2.5 pl-3">Dignity</th>
+              <tr class="border-b-2 border-[var(--border)] text-[11px] sm:text-xs uppercase tracking-wider opacity-70">
+                <th class="py-2.5 pr-3 sm:pr-4 sticky left-0 bg-[var(--surface)] z-10">Planet</th>
+                <th class="py-2.5 px-2.5 sm:px-3">D-1 Rashi</th>
+                <th class="py-2.5 px-2.5 sm:px-3">Degree</th>
+                <th class="py-2.5 px-2.5 sm:px-3">House</th>
+                <th class="py-2.5 px-2.5 sm:px-3">Navamsa (D-9)</th>
+                <th class="py-2.5 px-2.5 sm:px-3">Nakshatra</th>
+                <th class="py-2.5 pl-2.5 sm:pl-3">Dignity</th>
               </tr>
             </thead>
             <tbody id="planet-table-body" class="divide-y divide-[var(--border-soft)]"></tbody>
@@ -623,7 +624,7 @@ const schema = [
         followupsEl.innerHTML = lastPandit.followUps
           .map(
             (q) =>
-              `<button type="button" data-followup="${escapeHtml(q)}" class="pandit-followup text-[11px] font-bold px-2.5 py-1 rounded-full border border-[var(--border-soft)] bg-[var(--surface-tint)] hover:border-[var(--accent)] transition cursor-pointer">↳ ${escapeHtml(q)}</button>`
+              `<button type="button" data-followup="${escapeHtml(q)}" class="pandit-followup shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full border border-[var(--border-soft)] bg-[var(--surface-tint)] hover:border-[var(--accent)] transition cursor-pointer">↳ ${escapeHtml(q)}</button>`
           )
           .join('');
         followupsEl.querySelectorAll('.pandit-followup').forEach((btn) => {
@@ -740,17 +741,17 @@ const schema = [
               : 'bg-black/5 dark:bg-white/10 opacity-80';
           return `
             <tr class="hover:bg-[var(--surface-tint)]/60 transition">
-              <td class="py-3 pr-4 font-bold whitespace-nowrap">${p.name} ${p.retrograde ? '<span class="text-xs text-[var(--accent)] font-mono-astro">(R)</span>' : ''}</td>
-              <td class="py-3 px-3 font-medium whitespace-nowrap">${p.rashi.symbol} ${p.rashi.name} <span class="text-xs opacity-60">(${p.rashi.vedicName})</span></td>
-              <td class="py-3 px-3 font-mono-astro text-xs whitespace-nowrap">${p.degreeFormatted}</td>
-              <td class="py-3 px-3 font-bold whitespace-nowrap">House ${p.house}</td>
-              <td class="py-3 px-3 whitespace-nowrap">
+              <td class="py-2.5 sm:py-3 pr-3 sm:pr-4 font-bold whitespace-nowrap sticky left-0 bg-[var(--surface)] z-10">${p.name} ${p.retrograde ? '<span class="text-xs text-[var(--accent)] font-mono-astro">(R)</span>' : ''}</td>
+              <td class="py-2.5 sm:py-3 px-2.5 sm:px-3 font-medium whitespace-nowrap">${p.rashi.symbol} ${p.rashi.name} <span class="text-xs opacity-60">(${p.rashi.vedicName})</span></td>
+              <td class="py-2.5 sm:py-3 px-2.5 sm:px-3 font-mono-astro text-xs whitespace-nowrap">${p.degreeFormatted}</td>
+              <td class="py-2.5 sm:py-3 px-2.5 sm:px-3 font-bold whitespace-nowrap">House ${p.house}</td>
+              <td class="py-2.5 sm:py-3 px-2.5 sm:px-3 whitespace-nowrap">
                 <span class="font-medium">${p.navamsaRashi.symbol} ${p.navamsaRashi.name}</span>
                 <span class="text-xs opacity-60"> (H${p.navamsaHouse})</span>
                 ${p.isVargottama ? '<span class="ml-1 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[var(--marigold)] text-[#140D26]">Vargottama ✦</span>' : ''}
               </td>
-              <td class="py-3 px-3 whitespace-nowrap">${p.nakshatraName} <span class="text-xs opacity-60">P${p.pada}</span></td>
-              <td class="py-3 pl-3 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${badge}">${p.dignity}</span></td>
+              <td class="py-2.5 sm:py-3 px-2.5 sm:px-3 whitespace-nowrap">${p.nakshatraName} <span class="text-xs opacity-60">P${p.pada}</span></td>
+              <td class="py-2.5 sm:py-3 pl-2.5 sm:pl-3 whitespace-nowrap"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${badge}">${p.dignity}</span></td>
             </tr>
           `;
         })
@@ -795,14 +796,14 @@ const schema = [
       document.getElementById('mahadasha-list')!.innerHTML = k.mahadashas
         .map(
           (m) => `
-          <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border-2 ${
+          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 rounded-xl border-2 ${
             m.isCurrent ? 'border-[var(--border)] bg-[var(--surface-tint)] font-bold' : 'border-[var(--border-soft)] bg-[var(--bg)]'
           } text-xs sm:text-sm">
             <div>
               <span>${m.lord} (${m.hindiLord})</span>
               ${m.isCurrent ? '<span class="ml-2 text-[10px] uppercase bg-[var(--accent)] text-white px-2 py-0.5 rounded-full">Now</span>' : ''}
             </div>
-            <span class="font-mono-astro text-xs opacity-75">${fmtDate(m.start)} → ${fmtDate(m.end)}</span>
+            <span class="font-mono-astro text-[11px] sm:text-xs opacity-75">${fmtDate(m.start)} → ${fmtDate(m.end)}</span>
           </div>
         `
         )
@@ -812,11 +813,11 @@ const schema = [
       document.getElementById('antardasha-list')!.innerHTML = k.currentAntardashas
         .map(
           (a) => `
-          <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border-2 ${
+          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl border-2 ${
             a.isCurrent ? 'border-[var(--border)] bg-[var(--surface-tint)] font-bold' : 'border-[var(--border-soft)] bg-[var(--bg)]'
           } text-xs">
             <span>${a.mahadashaLord} / ${a.antardashaLord}</span>
-            <span class="font-mono-astro opacity-75">${fmtDate(a.start)} → ${fmtDate(a.end)}</span>
+            <span class="font-mono-astro text-[11px] sm:text-xs opacity-75">${fmtDate(a.start)} → ${fmtDate(a.end)}</span>
           </div>
         `
         )

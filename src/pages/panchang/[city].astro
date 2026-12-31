@@ -38,7 +38,7 @@ const nearby = CITIES.filter((c) => c.slug !== city.slug && c.tzOffset === city.
     </div>
 
     <!-- Live Muhurat Banner -->
-    <div id="live-status-banner" class="mt-6 neo-card px-5 py-3.5 text-sm font-bold flex items-center justify-between gap-3">
+    <div id="live-status-banner" class="mt-6 neo-card px-4 sm:px-5 py-3.5 text-sm font-bold flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <span>Checking live planetary clock...</span>
     </div>
 
@@ -77,7 +77,7 @@ const nearby = CITIES.filter((c) => c.slug !== city.slug && c.tzOffset === city.
           : p.liveTone === 'caution'
           ? 'bg-[var(--accent)] text-white'
           : 'bg-[#140D26] text-[#FFB800]';
-      banner.className = `mt-6 neo-card px-5 py-3.5 text-sm font-extrabold flex items-center justify-between gap-3 ${bannerBg}`;
+      banner.className = `mt-6 neo-card px-4 sm:px-5 py-3.5 text-sm font-extrabold flex flex-wrap items-center justify-between gap-2 sm:gap-3 ${bannerBg}`;
       banner.innerHTML = `<span>✦ ${p.liveStatus}</span><span class="font-mono-astro text-xs opacity-90">${p.vara} • ${p.dateLabel}</span>`;
 
       document.getElementById('panchang-cards')!.innerHTML = [
